@@ -1,0 +1,135 @@
+{
+  "states" : {
+    "index" : {
+      "name" : "index",
+      "url" : "http://127.0.0.1/",
+      "candidateElements" : [ {
+        "top" : 255,
+        "left" : 266,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 248,
+        "height" : 21
+      }, {
+        "top" : 359,
+        "left" : 837,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 76,
+        "height" : 32
+      }, {
+        "top" : 359,
+        "left" : 226,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[2]/BUTTON[1]",
+        "width" : 77,
+        "height" : 34
+      } ],
+      "fanIn" : 0,
+      "fanOut" : 1,
+      "id" : 0,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 0,
+      "timeAdded" : 1765362059287,
+      "onURL" : true,
+      "nearestState" : "null"
+    },
+    "state2" : {
+      "name" : "state2",
+      "url" : "http://127.0.0.1/",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 2,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 2,
+      "timeAdded" : 1765362060277,
+      "onURL" : true,
+      "nearestState" : "state1"
+    },
+    "state1" : {
+      "name" : "state1",
+      "url" : "http://127.0.0.1/",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 1,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 1,
+      "timeAdded" : 1765362060039,
+      "onURL" : true,
+      "nearestState" : "index"
+    },
+    "state3" : {
+      "name" : "state3",
+      "url" : "http://127.0.0.1/",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 0,
+      "id" : 3,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 3,
+      "timeAdded" : 1765362060492,
+      "onURL" : true,
+      "nearestState" : "state2"
+    }
+  },
+  "edges" : [ {
+    "from" : "index",
+    "to" : "state1",
+    "text" : "http://127.0.0.1/",
+    "id" : "url http://127.0.0.1/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state1",
+    "to" : "state2",
+    "text" : "http://127.0.0.1/",
+    "id" : "url http://127.0.0.1/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state2",
+    "to" : "state3",
+    "text" : "http://127.0.0.1/",
+    "id" : "url http://127.0.0.1/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  } ],
+  "statistics" : {
+    "duration" : "1 second",
+    "crawlPaths" : 0,
+    "averageDomSize" : "81.233 kB",
+    "edges" : 3,
+    "startDate" : "2025-12-10 11:20:58 CET",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "state3",
+        "count" : 0
+      },
+      "leastFanIn" : {
+        "id" : "index",
+        "count" : 0
+      },
+      "mostFanOut" : {
+        "id" : "index",
+        "count" : 1
+      },
+      "mostFanIn" : {
+        "id" : "state2",
+        "count" : 1
+      },
+      "totalNumberOfStates" : 4,
+      "urls" : {
+        "http://127.0.0.1/" : [ "index", "state2", "state1", "state3" ]
+      }
+    },
+    "failedEvents" : 0
+  },
+  "exitStatus" : "EXHAUSTED"
+}

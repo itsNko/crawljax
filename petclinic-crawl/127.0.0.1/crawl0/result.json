@@ -1,0 +1,778 @@
+{
+  "states" : {
+    "state20" : {
+      "name" : "state20",
+      "url" : "http://127.0.0.1:8080/owners/1",
+      "candidateElements" : [ {
+        "top" : 363,
+        "left" : 58,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 113,
+        "height" : 40
+      }, {
+        "top" : 363,
+        "left" : 175,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+        "width" : 128,
+        "height" : 40
+      }, {
+        "top" : 584,
+        "left" : 425,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 60,
+        "height" : 19
+      }, {
+        "top" : 584,
+        "left" : 500,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/A[1]",
+        "width" : 68,
+        "height" : 19
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 20,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 20,
+      "timeAdded" : 1765361245216,
+      "onURL" : false,
+      "nearestState" : "state19"
+    },
+    "state30" : {
+      "name" : "state30",
+      "url" : "http://127.0.0.1:8080/owners/2/pets/new",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 30,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 30,
+      "timeAdded" : 1765361252110,
+      "onURL" : false,
+      "nearestState" : "state28"
+    },
+    "index" : {
+      "name" : "index",
+      "url" : "http://127.0.0.1:8080/",
+      "candidateElements" : [ {
+        "top" : 30,
+        "left" : 12,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/A[1]",
+        "width" : 229,
+        "height" : 46
+      }, {
+        "top" : 12,
+        "left" : 241,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 78,
+        "height" : 77
+      }, {
+        "top" : 12,
+        "left" : 319,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 138,
+        "height" : 77
+      }, {
+        "top" : 12,
+        "left" : 457,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 152,
+        "height" : 77
+      }, {
+        "top" : 12,
+        "left" : 610,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 85,
+        "height" : 77
+      }, {
+        "top" : 0,
+        "left" : 0,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/BUTTON[1]",
+        "width" : 56,
+        "height" : 40
+      } ],
+      "fanIn" : 14,
+      "fanOut" : 4,
+      "id" : 0,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/BUTTON[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 0,
+      "timeAdded" : 1765361233919,
+      "onURL" : true,
+      "nearestState" : "null"
+    },
+    "state5" : {
+      "name" : "state5",
+      "url" : "http://127.0.0.1:8080/vets.html",
+      "candidateElements" : [ {
+        "top" : 12,
+        "left" : 457,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+        "width" : 152,
+        "height" : 77
+      }, {
+        "top" : 435,
+        "left" : 154,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[4]/A[1]",
+        "width" : 10,
+        "height" : 19
+      }, {
+        "top" : 435,
+        "left" : 215,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[8]/A[1]",
+        "width" : 9,
+        "height" : 16
+      }, {
+        "top" : 435,
+        "left" : 228,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[9]/A[1]",
+        "width" : 16,
+        "height" : 16
+      } ],
+      "fanIn" : 4,
+      "fanOut" : 2,
+      "id" : 5,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[8]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[9]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 5,
+      "timeAdded" : 1765361236125,
+      "onURL" : false,
+      "nearestState" : "state3"
+    },
+    "state7" : {
+      "name" : "state7",
+      "url" : "http://127.0.0.1:8080/vets.html?page=2",
+      "candidateElements" : [ {
+        "top" : 271,
+        "left" : 139,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[3]/A[1]",
+        "width" : 10,
+        "height" : 19
+      }, {
+        "top" : 271,
+        "left" : 181,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[6]/A[1]",
+        "width" : 16,
+        "height" : 16
+      }, {
+        "top" : 271,
+        "left" : 201,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[7]/A[1]",
+        "width" : 9,
+        "height" : 16
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 7,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 7,
+      "timeAdded" : 1765361236991,
+      "onURL" : false,
+      "nearestState" : "state5"
+    },
+    "state3" : {
+      "name" : "state3",
+      "url" : "http://127.0.0.1:8080/owners/find",
+      "candidateElements" : [ {
+        "top" : 12,
+        "left" : 241,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+        "width" : 78,
+        "height" : 77
+      }, {
+        "top" : 12,
+        "left" : 319,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+        "width" : 138,
+        "height" : 77
+      }, {
+        "top" : 297,
+        "left" : 88,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/A[1]",
+        "width" : 114,
+        "height" : 40
+      }, {
+        "top" : 245,
+        "left" : 88,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/DIV[1]/BUTTON[1]",
+        "width" : 116,
+        "height" : 40
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 4,
+      "id" : 3,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]", "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 3,
+      "timeAdded" : 1765361235238,
+      "onURL" : false,
+      "nearestState" : "index"
+    },
+    "state19" : {
+      "name" : "state19",
+      "url" : "http://127.0.0.1:8080/owners?lastName=",
+      "candidateElements" : [ {
+        "top" : 222,
+        "left" : 73,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 121,
+        "height" : 19
+      }, {
+        "top" : 263,
+        "left" : 73,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[2]/TD[1]/A[1]",
+        "width" : 86,
+        "height" : 19
+      }, {
+        "top" : 304,
+        "left" : 73,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[3]/TD[1]/A[1]",
+        "width" : 78,
+        "height" : 43
+      }, {
+        "top" : 369,
+        "left" : 73,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[4]/TD[1]/A[1]",
+        "width" : 96,
+        "height" : 19
+      }, {
+        "top" : 410,
+        "left" : 73,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[5]/TD[1]/A[1]",
+        "width" : 115,
+        "height" : 19
+      }, {
+        "top" : 459,
+        "left" : 139,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[4]/A[1]",
+        "width" : 10,
+        "height" : 19
+      }, {
+        "top" : 459,
+        "left" : 200,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[8]/A[1]",
+        "width" : 9,
+        "height" : 16
+      }, {
+        "top" : 459,
+        "left" : 213,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[9]/A[1]",
+        "width" : 16,
+        "height" : 16
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 19,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 19,
+      "timeAdded" : 1765361244509,
+      "onURL" : false,
+      "nearestState" : "state14"
+    },
+    "state35" : {
+      "name" : "state35",
+      "url" : "http://127.0.0.1:8080/owners/1/pets/1/edit",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 35,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 35,
+      "timeAdded" : 1765361255710,
+      "onURL" : false,
+      "nearestState" : "state33"
+    },
+    "state33" : {
+      "name" : "state33",
+      "url" : "http://127.0.0.1:8080/owners/3/edit",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 33,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 33,
+      "timeAdded" : 1765361254072,
+      "onURL" : false,
+      "nearestState" : "state32"
+    },
+    "state10" : {
+      "name" : "state10",
+      "url" : "http://127.0.0.1:8080/oups",
+      "candidateElements" : [ {
+        "top" : 12,
+        "left" : 610,
+        "xpath" : "/HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+        "width" : 85,
+        "height" : 77
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 10,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 10,
+      "timeAdded" : 1765361240346,
+      "onURL" : false,
+      "nearestState" : "state7"
+    },
+    "state21" : {
+      "name" : "state21",
+      "url" : "http://127.0.0.1:8080/owners/1/edit",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 21,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 21,
+      "timeAdded" : 1765361245734,
+      "onURL" : false,
+      "nearestState" : "state20"
+    },
+    "state32" : {
+      "name" : "state32",
+      "url" : "http://127.0.0.1:8080/owners/3",
+      "candidateElements" : [ {
+        "top" : 363,
+        "left" : 20,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 113,
+        "height" : 40
+      }, {
+        "top" : 363,
+        "left" : 137,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+        "width" : 128,
+        "height" : 40
+      }, {
+        "top" : 584,
+        "left" : 388,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 60,
+        "height" : 19
+      }, {
+        "top" : 584,
+        "left" : 463,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/A[1]",
+        "width" : 68,
+        "height" : 19
+      }, {
+        "top" : 777,
+        "left" : 388,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[2]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 60,
+        "height" : 19
+      }, {
+        "top" : 777,
+        "left" : 463,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[2]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/A[1]",
+        "width" : 68,
+        "height" : 19
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 2,
+      "id" : 32,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 32,
+      "timeAdded" : 1765361253463,
+      "onURL" : false,
+      "nearestState" : "state30"
+    },
+    "state28" : {
+      "name" : "state28",
+      "url" : "http://127.0.0.1:8080/owners/1/pets/new",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 28,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 28,
+      "timeAdded" : 1765361250350,
+      "onURL" : false,
+      "nearestState" : "state26"
+    },
+    "state38" : {
+      "name" : "state38",
+      "url" : "http://127.0.0.1:8080/owners/3/pets/new",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 38,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 38,
+      "timeAdded" : 1765361260840,
+      "onURL" : false,
+      "nearestState" : "state35"
+    },
+    "state26" : {
+      "name" : "state26",
+      "url" : "http://127.0.0.1:8080/owners/2/edit",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 26,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 26,
+      "timeAdded" : 1765361248634,
+      "onURL" : false,
+      "nearestState" : "state25"
+    },
+    "state14" : {
+      "name" : "state14",
+      "url" : "http://127.0.0.1:8080/owners/new",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 14,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 14,
+      "timeAdded" : 1765361242007,
+      "onURL" : false,
+      "nearestState" : "state10"
+    },
+    "state25" : {
+      "name" : "state25",
+      "url" : "http://127.0.0.1:8080/owners/2",
+      "candidateElements" : [ {
+        "top" : 363,
+        "left" : 43,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+        "width" : 113,
+        "height" : 40
+      }, {
+        "top" : 363,
+        "left" : 160,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+        "width" : 128,
+        "height" : 40
+      }, {
+        "top" : 584,
+        "left" : 410,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+        "width" : 60,
+        "height" : 19
+      }, {
+        "top" : 584,
+        "left" : 485,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/A[1]",
+        "width" : 68,
+        "height" : 19
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 3,
+      "id" : 25,
+      "failedEvents" : [ "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]", "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[2]/A[1]" ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 25,
+      "timeAdded" : 1765361248175,
+      "onURL" : false,
+      "nearestState" : "state21"
+    }
+  },
+  "edges" : [ {
+    "from" : "index",
+    "to" : "state3",
+    "text" : "Find Owners",
+    "id" : "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[2]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Find Owners, attributes={class=nav-link, href=/owners/find, title=find owners}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state3",
+    "to" : "index",
+    "text" : "Home",
+    "id" : "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Home, attributes={class=nav-link, href=/, title=home page}}",
+    "eventType" : "click"
+  }, {
+    "from" : "index",
+    "to" : "state5",
+    "text" : "Veterinarians",
+    "id" : "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Veterinarians, attributes={class=nav-link, href=/vets.html, title=veterinarians}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state5",
+    "to" : "state7",
+    "text" : "2",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[4]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=2, attributes={href=/vets.html?page=2}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state7",
+    "to" : "state5",
+    "text" : "1",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[3]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=1, attributes={href=/vets.html?page=1}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state5",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "index",
+    "to" : "state10",
+    "text" : "Error",
+    "id" : "xpath /HTML[1]/BODY[1]/NAV[1]/DIV[1]/DIV[1]/UL[1]/LI[4]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Error, attributes={class=nav-link, href=/oups, title=trigger a RuntimeException to see how it is handled}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state10",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state3",
+    "to" : "state14",
+    "text" : "Add Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Add Owner, attributes={class=btn btn-primary, href=/owners/new}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state14",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state7",
+    "to" : "state5",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[6]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=, attributes={class=fa fa-fast-backward, href=/vets.html?page=1, title=First}}",
+    "eventType" : "click"
+  }, {
+    "from" : "index",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state3",
+    "to" : "state19",
+    "text" : "Find Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/DIV[1]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Find Owner, attributes={class=btn btn-primary, type=submit}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state19",
+    "to" : "state20",
+    "text" : "George Franklin",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=George Franklin, attributes={href=/owners/1}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state20",
+    "to" : "state21",
+    "text" : "Edit Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Edit Owner, attributes={class=btn btn-primary, href=1/edit}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state21",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state7",
+    "to" : "state5",
+    "text" : "",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/DIV[1]/SPAN[7]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=, attributes={class=fa fa-step-backward, href=/vets.html?page=1, title=Previous}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state19",
+    "to" : "state25",
+    "text" : "Betty Davis",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[2]/TD[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Betty Davis, attributes={href=/owners/2}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state25",
+    "to" : "state26",
+    "text" : "Edit Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Edit Owner, attributes={class=btn btn-primary, href=2/edit}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state26",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state20",
+    "to" : "state28",
+    "text" : "Add New Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+    "element" : "Element{node=[A: null], tag=A, text=Add New Pet, attributes={class=btn btn-primary, href=1/pets/new}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state28",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state25",
+    "to" : "state30",
+    "text" : "Add New Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+    "element" : "Element{node=[A: null], tag=A, text=Add New Pet, attributes={class=btn btn-primary, href=2/pets/new}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state30",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state19",
+    "to" : "state32",
+    "text" : "Eduardo Rodriquez",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[1]/TBODY[1]/TR[3]/TD[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Eduardo Rodriquez, attributes={href=/owners/3}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state32",
+    "to" : "state33",
+    "text" : "Edit Owner",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Edit Owner, attributes={class=btn btn-primary, href=3/edit}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state33",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state20",
+    "to" : "state35",
+    "text" : "Edit Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/TABLE[2]/TBODY[1]/TR[1]/TD[2]/TABLE[1]/TBODY[1]/TR[1]/TD[1]/A[1]",
+    "element" : "Element{node=[A: null], tag=A, text=Edit Pet, attributes={href=1/pets/1/edit}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state35",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state25",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state32",
+    "to" : "state38",
+    "text" : "Add New Pet",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/A[2]",
+    "element" : "Element{node=[A: null], tag=A, text=Add New Pet, attributes={class=btn btn-primary, href=3/pets/new}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state38",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  }, {
+    "from" : "state3",
+    "to" : "index",
+    "text" : "http://127.0.0.1:8080/",
+    "id" : "url http://127.0.0.1:8080/",
+    "element" : "unkown",
+    "eventType" : "reload"
+  } ],
+  "statistics" : {
+    "duration" : "28 seconds",
+    "crawlPaths" : 16,
+    "averageDomSize" : "4.082 kB",
+    "edges" : 33,
+    "startDate" : "2025-12-10 11:07:12 CET",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "state30",
+        "count" : 1
+      },
+      "leastFanIn" : {
+        "id" : "state20",
+        "count" : 1
+      },
+      "mostFanOut" : {
+        "id" : "index",
+        "count" : 4
+      },
+      "mostFanIn" : {
+        "id" : "index",
+        "count" : 14
+      },
+      "totalNumberOfStates" : 17,
+      "urls" : {
+        "http://127.0.0.1:8080/owners/1" : [ "state20" ],
+        "http://127.0.0.1:8080/owners/2/pets/new" : [ "state30" ],
+        "http://127.0.0.1:8080/" : [ "index" ],
+        "http://127.0.0.1:8080/vets.html" : [ "state5" ],
+        "http://127.0.0.1:8080/vets.html?page=2" : [ "state7" ],
+        "http://127.0.0.1:8080/owners/find" : [ "state3" ],
+        "http://127.0.0.1:8080/owners?lastName=" : [ "state19" ],
+        "http://127.0.0.1:8080/owners/1/pets/1/edit" : [ "state35" ],
+        "http://127.0.0.1:8080/owners/3/edit" : [ "state33" ],
+        "http://127.0.0.1:8080/oups" : [ "state10" ],
+        "http://127.0.0.1:8080/owners/1/edit" : [ "state21" ],
+        "http://127.0.0.1:8080/owners/3" : [ "state32" ],
+        "http://127.0.0.1:8080/owners/1/pets/new" : [ "state28" ],
+        "http://127.0.0.1:8080/owners/3/pets/new" : [ "state38" ],
+        "http://127.0.0.1:8080/owners/2/edit" : [ "state26" ],
+        "http://127.0.0.1:8080/owners/new" : [ "state14" ],
+        "http://127.0.0.1:8080/owners/2" : [ "state25" ]
+      }
+    },
+    "failedEvents" : 8
+  },
+  "exitStatus" : "EXHAUSTED"
+}

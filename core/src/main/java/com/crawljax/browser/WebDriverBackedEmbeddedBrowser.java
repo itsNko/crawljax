@@ -27,6 +27,7 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.HashMap;
@@ -41,6 +42,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
+import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.InvalidSelectorException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -62,6 +64,7 @@ import org.openqa.selenium.remote.HttpCommandExecutor;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.DOMException;
@@ -123,7 +126,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
      * @param filterAttributes   the attributes to be filtered from DOM.
      * @param crawlWaitReload    the period to wait after a reload.
      * @param crawlWaitEvent     the period to wait after an event is fired.
-     * @param ignoreFrameChecker the checker used to determine if a certain frame must be ignored.
+     * @param ignoreFrameChecker the checker used to determine if a certain frame
+     *                           must be ignored.
      */
     private WebDriverBackedEmbeddedBrowser(
             WebDriver driver,
@@ -138,10 +142,10 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     /**
      * Create a RemoteWebDriver backed EmbeddedBrowser.
      *
-     * @param hubUrl           Url of the server.
-     * @param filterAttributes the attributes to be filtered from DOM.
-     * @param crawlWaitReload  the period to wait after a reload.
-     * @param crawlWaitEvent   the period to wait after an event is fired.
+     * @param hubUrl              Url of the server.
+     * @param filterAttributes    the attributes to be filtered from DOM.
+     * @param crawlWaitReload     the period to wait after a reload.
+     * @param crawlWaitEvent      the period to wait after an event is fired.
      * @param desiredCapabilities the desired capabilities to use.
      * @return The EmbeddedBrowser.
      */
@@ -158,11 +162,12 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     /**
      * Create a RemoteWebDriver backed EmbeddedBrowser.
      *
-     * @param hubUrl             Url of the server.
-     * @param filterAttributes   the attributes to be filtered from DOM.
-     * @param crawlWaitReload    the period to wait after a reload.
-     * @param crawlWaitEvent     the period to wait after an event is fired.
-     * @param ignoreFrameChecker the checker used to determine if a certain frame must be ignored.
+     * @param hubUrl              Url of the server.
+     * @param filterAttributes    the attributes to be filtered from DOM.
+     * @param crawlWaitReload     the period to wait after a reload.
+     * @param crawlWaitEvent      the period to wait after an event is fired.
+     * @param ignoreFrameChecker  the checker used to determine if a certain frame
+     *                            must be ignored.
      * @param desiredCapabilities the desired capabilities to use.
      * @return The EmbeddedBrowser.
      */
@@ -202,7 +207,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
      * @param filterAttributes   the attributes to be filtered from DOM.
      * @param crawlWaitReload    the period to wait after a reload.
      * @param crawlWaitEvent     the period to wait after an event is fired.
-     * @param ignoreFrameChecker the checker used to determine if a certain frame must be ignored.
+     * @param ignoreFrameChecker the checker used to determine if a certain frame
+     *                           must be ignored.
      * @return The EmbeddedBrowser.
      */
     public static WebDriverBackedEmbeddedBrowser withDriver(
@@ -218,7 +224,7 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     /**
      * Create a RemoteWebDriver backed EmbeddedBrowser.
      *
-     * @param hubUrl Url of the server.
+     * @param hubUrl              Url of the server.
      * @param desiredCapabilities the desired capabilities to use.
      * @return The EmbeddedBrowser.
      */
@@ -228,7 +234,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     }
 
     /**
-     * Private used static method for creation of a RemoteWebDriver. Taking care of the default
+     * Private used static method for creation of a RemoteWebDriver. Taking care of
+     * the default
      * Capabilities and using the HttpCommandExecutor.
      *
      * @param hubUrl the url of the hub to use.
@@ -273,6 +280,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     public void goToUrl(URI url) {
         try {
             browser.navigate().to(url.toString());
+            WebDriverWait wait = new WebDriverWait(browser, Duration.ofMillis(crawlWaitReload));
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
             Thread.sleep(this.crawlWaitReload);
             handlePopups();
         } catch (WebDriverException e) {
@@ -291,7 +300,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
         /*
          * try { executeJavaScript("window.alert = function(msg){return true;};" +
          * "window.confirm = function(msg){return true;};" +
-         * "window.prompt = function(msg){return true;};"); } catch (CrawljaxException e) {
+         * "window.prompt = function(msg){return true;};"); } catch (CrawljaxException
+         * e) {
          * LOGGER.error("Handling of PopUp windows failed", e); }
          */
 
@@ -320,7 +330,16 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
                 try {
                     webElement.click();
                 } catch (ElementNotInteractableException e) {
-                    throw e;
+                    // Element not interactable (disabled, pointer-events: none, etc.)
+                    // Fallback to JavaScript click to bypass browser interactability checks
+                    LOGGER.debug("Element not interactable via WebDriver, using JavaScript click for: {}", eventable);
+                    try {
+                        ((JavascriptExecutor) browser).executeScript("arguments[0].click();", webElement);
+                    } catch (WebDriverException jsEx) {
+                        throwIfConnectionException(jsEx);
+                        LOGGER.warn("JavaScript click also failed for element: {}", eventable, jsEx);
+                        throw e; // Re-throw original exception if JS click also fails
+                    }
                 } catch (WebDriverException e) {
                     throwIfConnectionException(e);
                     throwIfNotInteractableException(e);
@@ -331,7 +350,23 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
                 try {
                     webElement.sendKeys(Keys.RETURN);
                 } catch (ElementNotInteractableException e) {
-                    throw e;
+                    // Fallback to JavaScript for enter key as well
+                    LOGGER.debug("Element not interactable for sendKeys, using JavaScript for: {}", eventable);
+                    try {
+                        ((JavascriptExecutor) browser)
+                                .executeScript(
+                                        "var e = new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13});"
+                                                + "arguments[0].dispatchEvent(e);"
+                                                + "var e2 = new KeyboardEvent('keypress', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13});"
+                                                + "arguments[0].dispatchEvent(e2);"
+                                                + "var e3 = new KeyboardEvent('keyup', {key: 'Enter', code: 'Enter', keyCode: 13, which: 13});"
+                                                + "arguments[0].dispatchEvent(e3);",
+                                        webElement);
+                    } catch (WebDriverException jsEx) {
+                        throwIfConnectionException(jsEx);
+                        LOGGER.warn("JavaScript enter key dispatch also failed for element: {}", eventable, jsEx);
+                        throw e;
+                    }
                 } catch (WebDriverException e) {
                     throwIfConnectionException(e);
                     throwIfNotInteractableException(e);
@@ -397,7 +432,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
     public String getStrippedDom() {
 
         try {
-            //			String dom = toUniformDOM(DomUtils.getDocumentToString(getDomTreeWithFrames_GoldStandards()));
+            // String dom =
+            // toUniformDOM(DomUtils.getDocumentToString(getDomTreeWithFrames_GoldStandards()));
             String dom = toUniformDOM(DomUtils.getDocumentToString(getDomTreeWithFrames()));
             LOGGER.trace(dom);
             return dom;
@@ -512,8 +548,9 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
                 handleChanged = true;
             }
 
-            WebElement webElement =
-                    browser.findElement(eventable.getIdentification().getWebDriverBy());
+            WebDriverWait wait = new WebDriverWait(browser, Duration.ofMillis(crawlWaitReload));
+            WebElement webElement = wait.until(ExpectedConditions.presenceOfElementLocated(
+                    eventable.getIdentification().getWebDriverBy()));
 
             if (webElement != null) {
                 result = fireEventWait(webElement, eventable);
@@ -523,6 +560,8 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
                 browser.switchTo().defaultContent();
             }
             return result;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            throw new NoSuchElementException("Element not found after waiting: " + eventable.getIdentification());
         } catch (ElementNotInteractableException | NoSuchElementException e) {
             throw e;
         } catch (WebDriverException e) {
@@ -761,8 +800,9 @@ public final class WebDriverBackedEmbeddedBrowser implements EmbeddedBrowser {
 
     /**
      * @param input the input to be filled.
-     * @return FormInput with random value assigned if possible. If no values were set it returns
-     * <code>null</code>
+     * @return FormInput with random value assigned if possible. If no values were
+     *         set it returns
+     *         <code>null</code>
      */
     @Override
     public FormInput getInputWithRandomValue(FormInput input) {

@@ -39,6 +39,7 @@ class ParameterInterpeter {
     private static final String TIME_OUT = "timeout";
     private static final String LOG_FILE = "log";
     private static final String CLICK = "click";
+    private static final String CLICK_MULTIPLE = "clickMultipleTimes";
 
     private final Options options;
     private final CommandLine parameters;
@@ -76,6 +77,11 @@ class ParameterInterpeter {
 
         options.addOption(
                 CLICK, true, "a comma separated list of HTML tags that should be clicked. Default is A and BUTTON");
+
+        options.addOption(
+                CLICK_MULTIPLE,
+                false,
+                "Allow clicking elements multiple times across different states. By default elements are clicked only once.");
 
         options.addOption(
                 WAIT_AFTER_EVENT,
@@ -122,7 +128,7 @@ class ParameterInterpeter {
     }
 
     private void checkUrlValidity(String urlValue) {
-        String[] schemes = {"http", "https"};
+        String[] schemes = { "http", "https" };
         if (urlValue == null || !new UrlValidator(schemes).isValid(urlValue)) {
             throw new IllegalArgumentException("provide a valid URL like http://example.com");
         }
@@ -218,6 +224,10 @@ class ParameterInterpeter {
 
     String[] getSpecifiedClickElements() {
         return parameters.getOptionValue(CLICK).split(",");
+    }
+
+    boolean requestsClickMultipleTimes() {
+        return parameters.hasOption(CLICK_MULTIPLE);
     }
 
     void printHelp() {

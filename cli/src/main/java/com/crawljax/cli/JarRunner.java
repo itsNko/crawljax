@@ -117,7 +117,18 @@ public class JarRunner {
             desiredCapabilities.setBrowserName(Browser.CHROME.browserName());
             builder.setBrowserConfig(BrowserConfiguration.remoteConfig(browsers, remoteUrl, desiredCapabilities));
         } else {
-            builder.setBrowserConfig(new BrowserConfiguration(browser, browsers));
+            // Add Chrome flags for certificate and web security issues
+            if (browser == BrowserType.CHROME || browser == BrowserType.CHROME_HEADLESS) {
+                com.crawljax.core.configuration.BrowserOptions browserOptions = new com.crawljax.core.configuration.BrowserOptions();
+                browserOptions.setUSE_CDP(true);
+                // Set a system property to be picked up by WebDriverBrowserBuilder
+                System.setProperty(
+                        "crawljax.chrome.extra.args",
+                        "--ignore-certificate-errors --disable-web-security --allow-running-insecure-content");
+                builder.setBrowserConfig(new BrowserConfiguration(browser, browsers, browserOptions));
+            } else {
+                builder.setBrowserConfig(new BrowserConfiguration(browser, browsers));
+            }
         }
 
         if (options.specifiesDepth()) {
@@ -130,6 +141,10 @@ public class JarRunner {
 
         if (options.requestsCrawlHiddenAnchors()) {
             builder.crawlRules().crawlHiddenAnchors(true);
+        }
+
+        if (options.requestsClickMultipleTimes()) {
+            builder.crawlRules().clickOnce(false);
         }
 
         configureTimers(builder);

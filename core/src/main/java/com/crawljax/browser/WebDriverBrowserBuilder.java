@@ -21,7 +21,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Default implementation of the EmbeddedBrowserBuilder based on Selenium WebDriver API.
+ * Default implementation of the EmbeddedBrowserBuilder based on Selenium
+ * WebDriver API.
  */
 public class WebDriverBrowserBuilder implements Provider<EmbeddedBrowser> {
 
@@ -138,7 +139,8 @@ public class WebDriverBrowserBuilder implements Provider<EmbeddedBrowser> {
         } else {
             profile = new FirefoxProfile();
 
-            // disable download dialog (downloads directly without the need for a confirmation)
+            // disable download dialog (downloads directly without the need for a
+            // confirmation)
             profile.setPreference("browser.contentblocking.category", "strict");
             profile.setPreference("browser.download.folderList", 2);
             profile.setPreference("browser.download.manager.showWhenStarting", false);
@@ -197,7 +199,6 @@ public class WebDriverBrowserBuilder implements Provider<EmbeddedBrowser> {
 
         if (configuration.getProxyConfiguration() != null
                 && configuration.getProxyConfiguration().getType() != ProxyType.NOTHING) {
-
             String lang = configuration.getBrowserConfig().getLangOrNull();
             if (!Strings.isNullOrEmpty(lang)) {
                 optionsChrome.addArguments("--lang=" + lang);
@@ -209,6 +210,16 @@ public class WebDriverBrowserBuilder implements Provider<EmbeddedBrowser> {
 
         // Issue 587 fix for Chrome 111
         optionsChrome.addArguments("--remote-allow-origins=*");
+
+        // Add extra Chrome arguments from system property if present
+        String extraArgs = System.getProperty("crawljax.chrome.extra.args");
+        if (extraArgs != null && !extraArgs.isEmpty()) {
+            for (String arg : extraArgs.split(" ")) {
+                if (!arg.trim().isEmpty()) {
+                    optionsChrome.addArguments(arg.trim());
+                }
+            }
+        }
 
         WebDriverManager manager = WebDriverManager.getInstance(DriverManagerType.CHROME);
         manager.capabilities(optionsChrome);
