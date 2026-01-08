@@ -1,0 +1,87 @@
+{
+  "states" : {
+    "index" : {
+      "name" : "index",
+      "url" : "http://127.0.0.1:5173",
+      "candidateElements" : [ {
+        "top" : 661,
+        "left" : 495,
+        "xpath" : "/HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+        "width" : 150,
+        "height" : 44
+      } ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 0,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 0,
+      "timeAdded" : 1767909507598,
+      "onURL" : true,
+      "nearestState" : "null"
+    },
+    "state1" : {
+      "name" : "state1",
+      "url" : "http://127.0.0.1:5173/",
+      "candidateElements" : [ ],
+      "fanIn" : 1,
+      "fanOut" : 1,
+      "id" : 1,
+      "failedEvents" : [ ],
+      "hasNearDuplicate" : false,
+      "distToNearestState" : -1.0,
+      "cluster" : 1,
+      "timeAdded" : 1767909508437,
+      "onURL" : false,
+      "nearestState" : "index"
+    }
+  },
+  "edges" : [ {
+    "from" : "index",
+    "to" : "state1",
+    "text" : "Next",
+    "id" : "xpath /HTML[1]/BODY[1]/DIV[1]/DIV[1]/FORM[1]/DIV[2]/BUTTON[1]",
+    "element" : "Element{node=[BUTTON: null], tag=BUTTON, text=Next, attributes={class=action-button, data-testid=form-action-button, id=form-action-btn, type=button}}",
+    "eventType" : "click"
+  }, {
+    "from" : "state1",
+    "to" : "index",
+    "text" : "http://127.0.0.1:5173",
+    "id" : "url http://127.0.0.1:5173",
+    "element" : "unkown",
+    "eventType" : "reload"
+  } ],
+  "statistics" : {
+    "duration" : "1 second",
+    "crawlPaths" : 1,
+    "averageDomSize" : "5.212 kB",
+    "edges" : 2,
+    "startDate" : "2026-01-08 22:58:24 CET",
+    "stateStats" : {
+      "leastFanOut" : {
+        "id" : "index",
+        "count" : 1
+      },
+      "leastFanIn" : {
+        "id" : "index",
+        "count" : 1
+      },
+      "mostFanOut" : {
+        "id" : "index",
+        "count" : 1
+      },
+      "mostFanIn" : {
+        "id" : "index",
+        "count" : 1
+      },
+      "totalNumberOfStates" : 2,
+      "urls" : {
+        "http://127.0.0.1:5173" : [ "index" ],
+        "http://127.0.0.1:5173/" : [ "state1" ]
+      }
+    },
+    "failedEvents" : 0
+  },
+  "exitStatus" : "EXHAUSTED"
+}
