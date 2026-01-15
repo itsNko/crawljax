@@ -47,3 +47,48 @@ java -jar crawljax-cli-<version>.jar http://your.site.com outputfolder
 ```bash
 rm -rf ~/.cache/selenium && java -Dwdm.forceDownload=true -jar ./crawljax-dist/crawljax-cli-5.2.4-SNAPSHOT/crawljax-cli-5.2.4-SNAPSHOT.jar ...
 ```
+
+## CLI Options
+
+The Crawljax CLI supports the following command-line flags:
+
+```
+usage: java -jar crawljax-cli-version.jar theUrl theOutputDir [OPTIONS]
+```
+
+### Available Flags:
+
+- **`-a, --crawlHiddenAnchors`** - Crawl anchors even if they are not visible in the browser
+- **`-b, --browser <arg>`** - Browser type: chrome (default), chrome_headless, firefox, firefox_headless, phantomjs, REMOTE
+- **`-browserRemoteUrl <arg>`** - The remote URL if you have configured a remote browser
+- **`-click <arg>`** - Comma-separated list of HTML tags that should be clicked (default: A and BUTTON)
+- **`-clickMultipleTimes`** - Allow clicking elements multiple times across different states (by default elements are clicked only once)
+- **`-d, --depth <arg>`** - Crawl depth level (default: 2)
+- **`-h, --help`** - Print help message
+- **`-log <arg>`** - Log to this file instead of the console
+- **`-o, --override`** - Override the output directory if non-empty
+- **`-p, --parallel <arg>`** - Number of browsers to use for crawling (default: 1)
+- **`-s, --maxstates <arg>`** - Max number of states to crawl (default: 0 = unlimited)
+- **`-t, --timeout <arg>`** - Maximum crawl time in minutes
+- **`-v, --verbose`** - Be extra verbose
+- **`-version`** - Print the version information and exit
+- **`-waitAfterEvent <arg>`** - Time to wait after an event has been fired in milliseconds (default: 500)
+- **`-waitAfterReload <arg>`** - Time to wait after a URL has been loaded in milliseconds (default: 500)
+
+### Example Usage:
+
+```bash
+# Basic crawl with headless Chrome, depth 3, and override output
+java -jar crawljax-cli-5.2.4-SNAPSHOT.jar http://127.0.0.1:5173/ ./output -b chrome_headless -d 3 -o
+
+# Crawl with multiple options
+java -jar crawljax-cli-5.2.4-SNAPSHOT.jar http://example.com ./output \
+  -b chrome_headless \
+  -d 3 \
+  -p 2 \
+  -s 50 \
+  -t 10 \
+  -v \
+  -o \
+  -clickMultipleTimes
+```

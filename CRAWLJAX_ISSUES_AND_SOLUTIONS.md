@@ -656,6 +656,121 @@ unzip -q cli/target/crawljax-cli-5.2.4-SNAPSHOT.zip -d crawljax-dist
 
 ---
 
+## Problem 5: Dynamic Forms with `<select>` Dropdowns Not Triggering Change Events
+
+### Issue
+
+When a form has a `<select>` dropdown that triggers JavaScript to dynamically show/hide additional form fields based on the selected option, Crawljax fills the dropdown but the change event is not triggered, so the dependent fields never appear and remain unexplored.
+
+**Example scenario:**
+
+```html
+<select id="country" name="country">
+  <option value="">Select a country</option>
+  <option value="usa">United States</option>
+  <option value="uk">United Kingdom</option>
+</select>
+
+<script>
+  document.getElementById("country").addEventListener("change", function () {
+    // Show additional fields based on selection
+    if (this.value === "usa") {
+      document.getElementById("state-field").style.display = "block";
+    }
+  });
+</script>
+```
+
+### Root Cause
+
+**Location:** `/home/nko/Documents/git/crawljax/core/src/main/java/com/crawljax/forms/FormHandler.java:137-141`
+
+```java
+private void handleSelectBoxes(FormInput input) {
+    for (InputValue inputValue : input.getInputValues()) {
+        WebElement inputElement = browser.getWebElement(input.getIdentification());
+        inputElement.sendKeys(inputValue.getValue());  // ← PROBLEM: Does NOT trigger change event
+    }
+}
+```
+
+The `sendKeys()` method on a select element does not trigger JavaScript change events, which are commonly used in modern web forms to:
+
+- Show/hide conditional fields
+- Load dependent dropdown options
+- Validate form sections
+- Enable/disable submit buttons
+
+### Solution
+
+Replace `sendKeys()` with Selenium's `Select` class which properly triggers change events:
+
+**File:** `/home/nko/Documents/git/crawljax/core/src/main/java/com/crawljax/forms/FormHandler.java`
+
+```java
+private void handleSelectBoxes(FormInput input) {
+    for (InputValue inputValue : input.getInputValues()) {
+        WebElement inputElement = browser.getWebElement(input.getIdentification());
+        // Use Select class to properly trigger change events for dynamic forms
+        org.openqa.selenium.support.ui.Select select =
+            new org.openqa.selenium.support.ui.Select(inputElement);
+        try {
+            // Try to select by visible text first
+            select.selectByVisibleText(inputValue.getValue());
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            // If that fails, try by value
+            try {
+                select.selectByValue(inputValue.getValue());
+            } catch (org.openqa.selenium.NoSuchElementException e2) {
+                // If both fail, fall back to sendKeys
+                LOGGER.warn("Could not select option '{}' in dropdown, falling back to sendKeys",
+                    inputValue.getValue());
+                inputElement.sendKeys(inputValue.getValue());
+            }
+        }
+    }
+}
+```
+
+### Implementation Notes
+
+1. The `Select.selectByVisibleText()` method properly triggers:
+
+   - `change` events
+   - `input` events
+   - Any event listeners attached to the select element
+
+2. The fallback to `sendKeys()` ensures backward compatibility if the option text/value doesn't match
+
+3. After this change, increase `waitAfterEvent` to allow time for dynamic content to load:
+   ```bash
+   -waitAfterEvent 500
+   ```
+
+### Testing
+
+After implementing the fix:
+
+```bash
+# Rebuild Crawljax
+mvn clean install -DskipTests
+rm -rf crawljax-dist
+unzip -q cli/target/crawljax-cli-5.2.4-SNAPSHOT.zip -d crawljax-dist
+
+# Run with appropriate wait times
+java -jar ./crawljax-dist/crawljax-cli-5.2.4-SNAPSHOT/crawljax-cli-5.2.4-SNAPSHOT.jar \
+  http://127.0.0.1:5173/ ./output \
+  -waitAfterEvent 500 \
+  -override
+```
+
+### Related Files
+
+- Form value extraction: `/home/nko/Documents/git/crawljax/core/src/main/java/com/crawljax/browser/WebDriverBackedEmbeddedBrowser.java:859-864`
+- Reset select boxes: `/home/nko/Documents/git/crawljax/core/src/main/java/com/crawljax/forms/FormHandler.java:130-135`
+
+---
+
 ## Future Improvements
 
 1. **Add `-dontClick` CLI option**: Allow users to exclude specific XPath patterns from being clicked
